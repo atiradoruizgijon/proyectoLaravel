@@ -1,36 +1,39 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
-
-        <title>{{ config('app.name', 'Laravel') }}</title>
-
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title') — {{ config('app.name') }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;0,9..144,700;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+    @endif
+    <link rel="stylesheet" href="{{ asset('css/proyecto.css') }}">
+</head>
+<body class="proyecto-body">
+    <header class="proyecto-header">
+        <a href="{{ route('home') }}" class="proyecto-logo-link">
+            <h1 class="proyecto-logo">Catálogo bibliográfico</h1>
+        </a>
+        <nav class="proyecto-nav" aria-label="Principal">
+            <a href="{{ route('home') }}">Inicio</a>
+            <a href="{{ route('libros.index') }}">Catálogo</a>
+            <a href="{{ route('libros.create') }}">Alta</a>
+        </nav>
+    </header>
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+    <main class="proyecto-main">
+        @if (session('ok'))
+            <p class="proyecto-message proyecto-message-success" role="status">{{ session('ok') }}</p>
+        @endif
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
-        </div>
-    </body>
+        @yield('content')
+    </main>
+
+    <footer class="proyecto-footer">
+        <p>Fondo bibliográfico — {{ date('Y') }}</p>
+    </footer>
+</body>
 </html>
